@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="app-html">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لينجو - Lingo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="stats-header">
+        <div class="stat-item">🔥 <span id="streak-count">0</span> <span id="text-days">يوماً</span></div>
+        <div class="stat-item">⭐ <span id="xp-count">0</span> XP</div>
+        <div class="stat-item">❤️ <span id="hearts-count">3</span> <span id="text-hearts">محاولات</span></div>
+    </header>
+
+    <div id="settings-screen" class="screen">
+        <h1 class="app-logo-text">لـيـنـجـو | Lingo</h1>
+        
+        <h2 id="title-app-lang">لغة التطبيق (App Language):</h2>
+        <div class="lang-toggle-container">
+            <button class="toggle-btn active" id="btn-lang-ar" onclick="setAppLanguage('ar')">العربية</button>
+            <button class="toggle-btn" id="btn-lang-en" onclick="setAppLanguage('en')">English</button>
+        </div>
+
+        <h2 id="title-learn-lang">ما اللغة التي تريد تعلمها؟</h2>
+        <div class="learning-languages-grid">
+            <button class="learn-btn" onclick="selectLearningLanguage('english')">🇬🇧 English <span class="progress-badge" id="progress-english">0%</span></button>
+            <button class="learn-btn" onclick="selectLearningLanguage('german')">🇩🇪 Deutsch <span class="progress-badge" id="progress-german">0%</span></button>
+            <button class="learn-btn" onclick="selectLearningLanguage('french')">🇫🇷 Français <span class="progress-badge" id="progress-french">0%</span></button>
+            <button class="learn-btn" onclick="selectLearningLanguage('spanish')">🇪🇸 Español <span class="progress-badge" id="progress-spanish">0%</span></button>
+        </div>
+    </div>
+
+    <div id="lesson-screen" class="screen hidden">
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progress"></div>
+        </div>
+
+        <div class="question-box">
+            <span class="category-badge" id="category-badge">المستوى 1 / Level 1</span>
+            <h2 id="question-title">ترجم الجملة التالية:</h2>
+            <p class="source-text" id="source-text">Text</p>
+        </div>
+
+        <div id="interaction-area"></div>
+
+        <button class="action-btn" id="action-btn" onclick="handleAction()">تحقق من الإجابة</button>
+    </div>
+
+    <div class="modal" id="result-modal">
+        <div class="modal-content">
+            <h3 id="modal-title">النتيجة</h3>
+            <p id="modal-message">الرسالة</p>
+            <button class="modal-btn" id="btn-modal-continue" onclick="nextQuestion()">متابعة</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
